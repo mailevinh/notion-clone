@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+
+# next.js
+apps/web/.next/
+apps/web/out/
+apps/web/next-env.d.ts
+
+# production
+build/
+dist/
+
+# env files — never commit real keys
+.env
+.env.*
+!.env.example
+
+# supabase local dev
+supabase/.branches/
+supabase/.temp/
+
+# tauri (rust build output)
+desktop/src-tauri/target/
+
+# capacitor / android / ios build output
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/build/
+mobile/android/local.properties
+mobile/android/release.keystore
+mobile/ios/App/Pods/
+mobile/ios/App/App.xcworkspace/xcuserdata/
+mobile/ios/App/DerivedData/
+
+# misc
+.DS_Store
+*.pem
+*.log
+npm-debug.log*
+.vercel
+.idea/
+.vscode/
+*.tsbuildinfo
