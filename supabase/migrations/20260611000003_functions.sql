@@ -131,7 +131,10 @@ as $$
       'simple',
       p.text_content,
       websearch_to_tsquery('simple', p_query),
-      'MaxWords=12, MinWords=6, MaxFragments=1'
+      -- custom markers instead of <b>: ts_headline does NOT html-escape the
+      -- document text, so emitting HTML would be an XSS vector. The client
+      -- splits on these markers and renders highlights as React nodes.
+      'MaxWords=12, MinWords=6, MaxFragments=1, StartSel=⟪, StopSel=⟫'
     ) as snippet,
     ts_rank(p.fts, websearch_to_tsquery('simple', p_query)) as rank
   from pages p

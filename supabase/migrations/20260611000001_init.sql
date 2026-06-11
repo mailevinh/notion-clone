@@ -47,7 +47,10 @@ create table public.workspaces (
 
 create table public.workspace_members (
   workspace_id uuid not null references public.workspaces (id) on delete cascade,
-  user_id uuid not null references auth.users (id) on delete cascade,
+  -- references profiles (not auth.users) so PostgREST can embed
+  -- profiles(display_name, avatar_url) when listing members; profiles
+  -- cascade from auth.users, so deletion semantics are identical
+  user_id uuid not null references public.profiles (id) on delete cascade,
   role text not null default 'member' check (role in ('owner', 'member')),
   created_at timestamptz not null default now(),
   primary key (workspace_id, user_id)
