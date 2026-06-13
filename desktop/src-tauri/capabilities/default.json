@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions for the hosted web app running inside the desktop shell. Scoped to our own remote origin so only our app can drive the OAuth system-browser + deep-link flow.",
+  "windows": ["main"],
+  "remote": {
+    "urls": ["https://YOUR-APP.vercel.app", "https://*.vercel.app", "http://localhost:3000"]
+  },
+  "permissions": ["core:default", "opener:default", "deep-link:default"]
+}

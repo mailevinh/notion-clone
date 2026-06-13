@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Notion Clone",
+  "version": "0.1.0",
+  "identifier": "com.notionclone.app",
+  "build": {
+    "devUrl": "http://localhost:3000",
+    "frontendDist": "https://YOUR-APP.vercel.app"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Notion Clone",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 680,
+        "minHeight": 480,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": ["notionclone"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "Collaborative notes for you and your friends",
+    "longDescription": "A self-hosted, collaborative Notion-style workspace for you and your friends.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

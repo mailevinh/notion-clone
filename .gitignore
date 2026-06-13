@@ -19,8 +19,9 @@ dist/
 supabase/.branches/
 supabase/.temp/
 
-# tauri (rust build output)
+# tauri (rust build output + generated schemas)
 desktop/src-tauri/target/
+desktop/src-tauri/gen/
 
 # capacitor / android / ios build output
 mobile/android/.gradle/
