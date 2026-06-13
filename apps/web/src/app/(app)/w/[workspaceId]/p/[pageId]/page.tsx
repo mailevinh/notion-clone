@@ -20,7 +20,7 @@ export default async function PageView({
   // row means "not found or no access".
   const { data: page } = await supabase
     .from("pages")
-    .select("id, title, icon")
+    .select("id, title, icon, cover_path")
     .eq("id", pageId)
     .maybeSingle();
   if (!page) notFound();
@@ -33,10 +33,12 @@ export default async function PageView({
 
   return (
     <PageEditor
+      key={page.id}
       pageId={page.id}
       workspaceId={workspaceId}
       initialTitle={page.title}
       initialIcon={page.icon}
+      initialCoverPath={page.cover_path}
       identity={{
         userId: user.id,
         name: profile?.display_name ?? user.email ?? "You",

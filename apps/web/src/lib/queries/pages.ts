@@ -159,6 +159,23 @@ export function useSetPageIcon(workspaceId: string) {
   });
 }
 
+export function useSetPageCover(workspaceId: string) {
+  const supabase = createClient();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ pageId, coverPath }: { pageId: string; coverPath: string | null }) => {
+      const { error } = await supabase
+        .from("pages")
+        .update({ cover_path: coverPath })
+        .eq("id", pageId);
+      if (error) throw error;
+    },
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.pages(workspaceId) });
+    },
+  });
+}
+
 export function useArchivePage(workspaceId: string) {
   const supabase = createClient();
   const queryClient = useQueryClient();

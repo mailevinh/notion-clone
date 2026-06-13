@@ -9,6 +9,7 @@ import { useTheme } from "next-themes";
 import type * as Y from "yjs";
 import type { Awareness } from "y-protocols/awareness";
 import { DOCUMENT_FRAGMENT } from "@/lib/yjs/extract-text";
+import { uploadWorkspaceFile } from "@/lib/storage";
 
 // The actual rich-text surface. Bound to the shared Y.Doc, so every keystroke is
 // a CRDT change the provider syncs and persists. Mounted only once the initial
@@ -17,11 +18,15 @@ export function CollaborativeEditor({
   doc,
   awareness,
   user,
+  workspaceId,
+  pageId,
   editable = true,
 }: {
   doc: Y.Doc;
   awareness: Awareness;
   user: { name: string; color: string };
+  workspaceId: string;
+  pageId: string;
   editable?: boolean;
 }) {
   const { resolvedTheme } = useTheme();
@@ -32,6 +37,10 @@ export function CollaborativeEditor({
       user,
       provider: { awareness },
       showCursorLabels: "activity",
+    },
+    uploadFile: async (file: File) => {
+      const { url } = await uploadWorkspaceFile("uploads", workspaceId, pageId, file);
+      return url;
     },
   });
 
