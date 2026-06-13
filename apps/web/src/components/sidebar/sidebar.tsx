@@ -9,6 +9,7 @@ import { PageTree } from "@/components/sidebar/page-tree";
 import { TrashPopover } from "@/components/sidebar/trash-popover";
 import { SearchDialog } from "@/components/search/search-dialog";
 import { useCreatePage } from "@/lib/queries/pages";
+import { useWorkspaceRealtime } from "@/hooks/use-workspace-realtime";
 
 export type ShellWorkspace = {
   id: string;
@@ -35,6 +36,9 @@ export function Sidebar({
 }) {
   const router = useRouter();
   const createPage = useCreatePage(workspace.id);
+
+  // Keep every member's sidebar in sync as the page tree changes.
+  useWorkspaceRealtime(workspace.id);
 
   const newRootPage = () => {
     createPage.mutate(

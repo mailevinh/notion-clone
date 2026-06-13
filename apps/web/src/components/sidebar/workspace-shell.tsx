@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PanelLeftIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sidebar, type ShellUser, type ShellWorkspace } from "@/components/sidebar/sidebar";
+import { useMediaQuery } from "@/hooks/use-media-query";
 
 export function WorkspaceShell({
   workspace,
@@ -14,12 +15,12 @@ export function WorkspaceShell({
   user: ShellUser;
   children: React.ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
-
-  // Closed on first paint (mobile-safe), opens automatically on desktop.
-  useEffect(() => {
-    if (window.matchMedia("(min-width: 768px)").matches) setOpen(true);
-  }, []);
+  // Open by default on desktop, closed on mobile; once the user toggles it,
+  // their choice wins. Derived during render so there's no effect-driven flash.
+  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const [override, setOverride] = useState<boolean | null>(null);
+  const open = override ?? isDesktop;
+  const setOpen = (value: boolean) => setOverride(value);
 
   return (
     <div className="flex h-svh overflow-hidden">

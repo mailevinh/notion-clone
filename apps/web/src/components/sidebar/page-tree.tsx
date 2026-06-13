@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
   ChevronRightIcon,
@@ -43,25 +43,24 @@ export function PageTree({ workspaceId }: { workspaceId: string }) {
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [editingId, setEditingId] = useState<string | null>(null);
 
-  // Auto-expand the ancestors of the page being viewed.
   const parentsById = useMemo(() => {
     const m = new Map<string, string | null>();
     (pages ?? []).forEach((p: PageListItem) => m.set(p.id, p.parent_id));
     return m;
   }, [pages]);
 
-  useEffect(() => {
-    if (!activePageId || !parentsById.size) return;
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      let cur = parentsById.get(activePageId) ?? null;
-      while (cur) {
-        next.add(cur);
-        cur = parentsById.get(cur) ?? null;
-      }
-      return next;
-    });
-  }, [activePageId, parentsById]);
+  // The ancestors of the page being viewed are always shown expanded, computed
+  // during render (rather than synced via an effect) and unioned with whatever
+  // the user has manually toggled open.
+  const effectiveExpanded = useMemo(() => {
+    const next = new Set(expanded);
+    let cur = activePageId ? (parentsById.get(activePageId) ?? null) : null;
+    while (cur) {
+      next.add(cur);
+      cur = parentsById.get(cur) ?? null;
+    }
+    return next;
+  }, [expanded, activePageId, parentsById]);
 
   if (isLoading) {
     return (
@@ -118,7 +117,7 @@ export function PageTree({ workspaceId }: { workspaceId: string }) {
   };
 
   const renderNode = (node: PageTreeNode, depth: number) => {
-    const isExpanded = expanded.has(node.id);
+    const isExpanded = effectiveExpanded.has(node.id);
     const isActive = node.id === activePageId;
     const isEditing = node.id === editingId;
 

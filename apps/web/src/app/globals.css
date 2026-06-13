@@ -99,3 +99,15 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* BlockNote sits inside our themed page surface rather than its own card, so
+   let it inherit the app background and drop its default editor padding (the
+   page container already provides horizontal padding). */
+.blocknote-host .bn-editor {
+  background-color: transparent;
+  padding-inline: 0;
+}
+.blocknote-host .bn-container {
+  background-color: transparent;
+}
+
