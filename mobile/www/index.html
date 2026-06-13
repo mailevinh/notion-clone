@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Notion Clone</title>
+    <style>
+      :root { color-scheme: light dark; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex; align-items: center; justify-content: center;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: #ffffff; color: #191919; text-align: center; padding: 2rem;
+      }
+      @media (prefers-color-scheme: dark) { body { background: #191919; color: #f5f5f5; } }
+      .mark { width: 56px; height: 56px; border-radius: 14px; background: #4f46e5; margin: 0 auto 1rem; }
+      p { opacity: .7; line-height: 1.5; max-width: 18rem; }
+    </style>
+  </head>
+  <body>
+    <!-- Shown only if the WebView can't reach the hosted app (e.g. offline cold
+         start). Once online, server.url loads the real app over this. -->
+    <div>
+      <div class="mark"></div>
+      <h1>Notion Clone</h1>
+      <p>Connect to the internet to load your workspace, then reopen the app.</p>
+    </div>
+  </body>
+</html>
