@@ -1,0 +1,27 @@
+# Self-hosting the WEB APP on your own VPS (docs/DEPLOYMENT.md §8).
+#
+# This runs only the Next.js app. Your data/auth/storage still live in Supabase —
+# either keep using Supabase Cloud, or run self-hosted Supabase separately
+# (https://supabase.com/docs/guides/self-hosting/docker) and point the env vars
+# below at it. Put a reverse proxy (Caddy/Traefik/nginx) in front for HTTPS.
+#
+# Usage:
+#   cd deploy
+#   NEXT_PUBLIC_SUPABASE_URL=... NEXT_PUBLIC_SUPABASE_ANON_KEY=... \
+#   NEXT_PUBLIC_APP_URL=https://notes.example.com \
+#   docker compose -f docker-compose.selfhost.yml up -d --build
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL}
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
